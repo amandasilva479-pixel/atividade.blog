@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f9fc">
+  <meta name="description" content="Aprenda a reconhecer golpes na internet e proteger seus dados com dicas simples do Clique Seguro Acopiara.">
+  <title>Clique Seguro Acopiara</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f9fc;
+      --surface: #ffffff;
+      --text: #14233a;
+      --muted: #4a5a72;
+      --primary: #0b5cad;
+      --primary-strong: #08477f;
+      --accent: #f2a900;
+      --border: #d5dfeb;
+      --hero: #0b5cad;
+      --shadow: 0 8px 24px rgba(20, 35, 58, .07);
+      --focus: #f2a900;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0e1726;
+        --surface: #16233a;
+        --text: #eef3fa;
+        --muted: #b4c2d8;
+        --primary: #7db8ff;
+        --primary-strong: #a7d0ff;
+        --accent: #ffc93c;
+        --border: #2b3d5c;
+        --hero: #0b3d73;
+        --shadow: 0 8px 24px rgba(0, 0, 0, .18);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e1726;
+      --surface: #16233a;
+      --text: #eef3fa;
+      --muted: #b4c2d8;
+      --primary: #7db8ff;
+      --primary-strong: #a7d0ff;
+      --accent: #ffc93c;
+      --border: #2b3d5c;
+      --hero: #0b3d73;
+      --shadow: 0 8px 24px rgba(0, 0, 0, .18);
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.7 Verdana, Arial, sans-serif;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-strong); }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-inner, .container {
+      width: min(100% - 32px, 860px);
+      margin-inline: auto;
+    }
+    .header-inner { padding: 12px 0 14px; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .brand svg { flex: 0 0 44px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-button {
+      min-width: 42px;
+      min-height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      padding: 8px 10px;
+    }
+    .icon-button:hover { border-color: var(--primary); }
+    .main-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .main-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: .86rem;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .main-nav a:hover, .main-nav a[aria-current="page"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    main { min-height: calc(100vh - 190px); padding: 28px 0 52px; }
+    .view { display: none; animation: appear .18s ease-out; }
+    .view.is-active { display: block; }
+    @keyframes appear { from { opacity: .65; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    h1, h2, h3 { line-height: 1.3; }
+    h1 { margin: 0 0 18px; font-size: clamp(1.55rem, 4vw, 1.9rem); }
+    h2 { margin: 26px 0 12px; font-size: 1.3rem; }
+    p { margin: 0 0 16px; }
+    li { margin-bottom: 7px; }
+    .hero {
+      margin-bottom: 22px;
+      padding: 24px;
+      border-radius: 14px;
+      background: var(--hero);
+      color: #fff;
+    }
+    .hero h1 { margin-bottom: 10px; }
+    .hero p:last-child { margin-bottom: 0; }
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .post-card {
+      min-height: 150px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .post-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 26px rgba(20, 35, 58, .11);
+    }
+    .post-icon { font-size: 2rem; line-height: 1.2; }
+    .post-card a {
+      display: block;
+      margin-top: 9px;
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.45;
+    }
+    .post-card a:hover { color: var(--primary); }
+    .post-meta { margin-top: 8px; color: var(--muted); font-size: .78rem; }
+    .back-link { display: inline-block; margin-bottom: 18px; font-weight: 700; }
+    .article h1 { margin-bottom: 18px; }
+    .article p { margin-bottom: 17px; }
+    .references {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+    .references ul { padding-left: 22px; }
+    .references a { overflow-wrap: anywhere; }
+    .notice {
+      margin: 16px 0 22px;
+      padding: 12px 15px;
+      border-left: 5px solid var(--accent);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .form-field { margin: 15px 0; }
+    label { display: block; margin-bottom: 7px; font-weight: 700; }
+    input, textarea {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input:focus, textarea:focus { border-color: var(--primary); outline: none; }
+    textarea { resize: vertical; min-height: 110px; }
+    .primary-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 46px;
+      margin-top: 7px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-button:hover { filter: brightness(.92); }
+    .status { min-height: 1.7em; margin-top: 12px; font-weight: 700; }
+    .status.error { color: #c43d3d; }
+    .status.success { color: #21834a; }
+    .empty-state {
+      padding: 18px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .82rem;
+    }
+    .small-note { color: var(--muted); font-size: .88rem; }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .header-inner, .container { width: min(100% - 28px, 860px); }
+      .brand { font-size: 1rem; gap: 9px; }
+      .brand svg { width: 40px; height: 40px; flex-basis: 40px; }
+      .main-nav { gap: 6px; }
+      .main-nav a { padding: 7px 9px; font-size: .8rem; }
+      main { padding-top: 20px; }
+      .hero { padding: 20px; }
+      .post-grid { grid-template-columns: 1fr; }
+      .post-card { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <a class="brand" href="#inicio" aria-label="Clique Seguro Acopiara — página inicial">
+          <svg width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Escudo azul com cadeado amarelo">
+            <path d="M22 3 6 9v11c0 10 7 17 16 21 9-4 16-11 16-21V9z" fill="#0b5cad"/>
+            <rect x="14" y="21" width="16" height="12" rx="2" fill="#f2a900"/>
+            <path d="M17 21v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#f2a900" stroke-width="3"/>
+          </svg>
+          <span>Clique Seguro Acopiara</span>
+        </a>
+        <div class="header-actions">
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema">☾</button>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Menu principal">
+        <a href="#inicio">Início</a>
+        <a href="#nova">Nova postagem</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#ia">Transparência e IA</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="v-inicio" class="view" aria-labelledby="home-title">
+      <div class="hero">
+        <h1 id="home-title">Segurança digital em linguagem simples</h1>
+        <p>O <strong>Clique Seguro Acopiara</strong> ensina moradores, comerciantes e famílias a se proteger de golpes na internet, sem complicação e sem “tecniquês”.</p>
+      </div>
+      <p><strong>Público-alvo:</strong> idosos que usam aplicativos de banco, pequenos comerciantes que vendem por WhatsApp e Instagram, pais e adolescentes. Este blog foi criado por estudantes do 2º ano do curso técnico em Informática, a pedido da Associação de Moradores de Acopiara.</p>
+      <h2>Postagens</h2>
+      <div class="post-grid" id="post-list" aria-live="polite"></div>
+    </section>
+
+    <section id="v-post" class="view" aria-labelledby="article-title">
+      <a class="back-link" href="#inicio">← Voltar às postagens</a>
+      <article class="article" id="post-content"></article>
+    </section>
+
+    <section id="v-nova" class="view" aria-labelledby="new-title">
+      <h1 id="new-title">Criar nova postagem</h1>
+      <p class="notice">Preencha os campos e publique. A postagem aparece na página inicial. Ela fica salva apenas neste navegador; nenhum dado é enviado a ninguém.</p>
+      <form id="post-form" novalidate>
+        <div class="form-field">
+          <label for="post-title">Título</label>
+          <input id="post-title" name="title" type="text" maxlength="120" required>
+        </div>
+        <div class="form-field">
+          <label for="post-body">Texto (separe os parágrafos com uma linha em branco)</label>
+          <textarea id="post-body" name="body" rows="9" required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="post-references">Referências (uma por linha)</label>
+          <textarea id="post-references" name="references" rows="3" required></textarea>
+        </div>
+        <button class="primary-button" type="submit">Publicar postagem</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="v-sobre" class="view" aria-labelledby="about-title">
+      <h1 id="about-title">Sobre o blog</h1>
+      <p><strong>Missão:</strong> oferecer um canal confiável, atualizado e fácil de entender para que qualquer pessoa de Acopiara aprenda a se proteger no ambiente digital.</p>
+      <h2>Equipe</h2>
+      <ul>
+        <li>Amanda Rocha</li>
+        <li>Lara Batista</li>
+        <li>Sayure Julia</li>
+        <li>Iasmim Almeida</li>
+        <li>Paloma Barros</li>
+        <li>Francisco Paulo</li>
+      </ul>
+      <p>Escola: Alfredo Nunes de Melo · Curso técnico em Informática · 2º ano.</p>
+      <h2>Identidade visual</h2>
+      <p>Azul (confiança) e amarelo (atenção), fonte Verdana (fácil de ler) e um escudo com cadeado como logotipo. Logotipo e ilustrações são de autoria da equipe.</p>
+      <h2>Privacidade</h2>
+      <p>Este blog não usa cookies de rastreamento e não coleta dados pessoais dos visitantes.</p>
+    </section>
+
+    <section id="v-ia" class="view" aria-labelledby="ai-title">
+      <h1 id="ai-title">Transparência e uso de IA</h1>
+      <p>Usamos Inteligência Artificial como <strong>ferramenta de apoio</strong>, não como substituta do nosso aprendizado. A equipe é responsável por tudo o que está publicado.</p>
+      <h2>Como a IA ajudou</h2>
+      <ul>
+        <li>Sugerir temas, títulos e a estrutura dos textos.</li>
+        <li>Criar rascunhos que o grupo leu, reescreveu e corrigiu.</li>
+        <li>Apoiar a montagem do código do blog (HTML, CSS e JavaScript).</li>
+      </ul>
+      <h2>O que fizemos nós mesmos</h2>
+      <ul>
+        <li>Conferimos cada informação técnica em pelo menos duas fontes confiáveis (CERT.br, ANPD, órgãos oficiais).</li>
+        <li>Verificamos se cada referência existe e abre.</li>
+        <li>Testamos o blog com pessoas de fora do grupo.</li>
+      </ul>
+      <h2>Cuidados</h2>
+      <p>A IA pode errar e até inventar fontes. Por isso nada foi publicado sem conferência. Ferramentas usadas: [indicar], conforme o Diário de Bordo de IA (PDF entregue com o trabalho).</p>
+      <p>Imagens: ilustrações e emojis do próprio blog; logotipo de autoria da equipe.</p>
+    </section>
+
+    <section id="v-contato" class="view" aria-labelledby="contact-title">
+      <h1 id="contact-title">Contato e dúvidas</h1>
+      <p>Recebeu uma mensagem suspeita? Tem uma dúvida? Escreva para nós: <a href="mailto:amanda403n.u@gmail.com">amanda403n.u@gmail.com</a> .</p>
+      <p class="notice">Aviso de privacidade: usamos seu e-mail apenas para responder à sua dúvida, e não o compartilhamos. <strong>Nunca</strong> envie senhas, códigos recebidos por SMS ou dados do cartão.</p>
+    </section>
+  </main>
+
+  <footer>Clique Seguro Acopiara · Projeto escolar · Conteúdo conferido em fontes oficiais</footer>
+
+  <script>
+    "use strict";
+
+    const REFERENCES = {
+      cert: { label: "Cartilha de Segurança para Internet, CERT.br", url: "https://cartilha.cert.br/" },
+      anpd: { label: "ANPD — Autoridade Nacional de Proteção de Dados", url: "https://www.gov.br/anpd" },
+      lgpd: { label: "Lei nº 13.709/2018 (LGPD)", url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" },
+      wa: { label: "Central de Ajuda do WhatsApp", url: "https://faq.whatsapp.com/" }
+    };
+
+    const DEFAULT_POSTS = [
+      { id: "post-1", icon: "🎣", title: "Phishing: como não cair em mensagens falsas", paragraphs: [
+        "**Phishing** (lê-se “físhing”) é quando um golpista finge ser seu banco, uma loja ou a prefeitura para fazer você clicar num link falso e entregar dados.",
+        "Sinais de alerta: pressa (“sua conta será bloqueada hoje!”), promoção boa demais, erros de escrita e links estranhos.",
+        "O que fazer: não clique. Abra o aplicativo oficial do banco direto no celular, nunca pelo link. Se tiver dúvida, ligue para o número que está no seu cartão.",
+        "Se você já clicou e digitou a senha, troque-a imediatamente e avise o banco."
+      ], references: ["cert", "anpd"] },
+      { id: "post-2", icon: "📱", title: "Clonagem de WhatsApp: o golpe do código", paragraphs: [
+        "A **clonagem** acontece quando o golpista consegue usar o seu número em outro aparelho. Ele costuma pedir o código de 6 números que chega por SMS, dizendo que mandou “por engano”.",
+        "Esse código é a chave da sua conta. **Nunca o passe para ninguém**, nem para parentes: o golpista pode estar usando o perfil de um conhecido.",
+        "Proteja-se ativando a verificação em duas etapas (veja o guia passo a passo neste blog). Se perder o acesso, avise seus contatos por outro meio e peça ajuda pela Central de Ajuda do WhatsApp."
+      ], references: ["wa", "cert"] },
+      { id: "post-3", icon: "🔑", title: "Senhas fortes e o perigo de repeti-las", paragraphs: [
+        "Se você usa a mesma senha em várias contas, basta vazar uma delas para o golpista testar nas outras.",
+        "Uma senha forte é longa. Prefira uma **frase-senha**: quatro ou mais palavras sem relação entre si, com números ou símbolos. Evite nome, data de nascimento e “123456”.",
+        "Um **gerenciador de senhas** é um aplicativo que guarda todas as suas senhas em um cofre protegido por uma única senha mestra. Assim, cada conta tem uma senha diferente sem você precisar decorar todas.",
+        "Nunca anote senhas em mensagens ou envie por WhatsApp."
+      ], references: ["cert", "anpd"] },
+      { id: "post-4", icon: "✅", title: "Passo a passo: ativar a verificação em duas etapas no WhatsApp", paragraphs: [
+        "A **verificação em duas etapas** cria um PIN de 6 números que o WhatsApp pede de vez em quando. Mesmo que alguém descubra o código do SMS, ainda precisa desse PIN.",
+        "Dica: guarde o PIN em local seguro e não o conte a ninguém. Os nomes dos menus podem mudar com as atualizações; confira na Central de Ajuda."
+      ], steps: [
+        "Abra o WhatsApp e toque em Configurações (ou nos três pontinhos, no Android).",
+        "Toque em Conta e depois em Verificação em duas etapas.",
+        "Toque em Ativar e escolha um PIN de 6 números.",
+        "Digite o PIN de novo para confirmar.",
+        "Cadastre um e-mail de recuperação e toque em Salvar."
+      ], references: ["wa", "cert"] },
+      { id: "post-5", icon: "📶", title: "Wi-Fi público: usar com cuidado", paragraphs: [
+        "Wi-Fi de praça, rodoviária ou comércio é prático, mas qualquer pessoa pode estar na mesma rede, e até criar uma rede falsa com nome parecido.",
+        "Evite acessar banco, comprar ou digitar senhas nessas redes. Para isso, use a internet do seu plano de dados (4G/5G).",
+        "Confirme o nome certo da rede com o atendente, desative a conexão automática e prefira sites que começam com **https** e mostram um cadeado.",
+        "Ao terminar, desconecte-se da rede."
+      ], references: ["cert", "anpd"] },
+      { id: "post-6", icon: "🏪", title: "LGPD e pequenos comerciantes: proteja os dados dos clientes", paragraphs: [
+        "A **LGPD** (Lei Geral de Proteção de Dados) protege as informações das pessoas, como nome, CPF, endereço e telefone. Quem vende por WhatsApp ou Instagram também precisa cuidar disso.",
+        "Boas práticas: peça apenas os dados necessários, avise para que serão usados, não compartilhe listas de clientes e apague o que não precisa mais.",
+        "Proteja o celular da loja com senha, ative a verificação em duas etapas e faça **backup** (cópia de segurança) das informações importantes em local separado.",
+        "A ANPD é o órgão que orienta e fiscaliza o cumprimento da lei."
+      ], references: ["lgpd", "anpd"] }
+    ];
+
+    const STORAGE_KEY = "cs-posts";
+    let posts = [...DEFAULT_POSTS];
+
+    function loadSavedPosts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(saved)) {
+          posts = posts.concat(saved.filter(p =>
+            p && typeof p.id === "string" &&
+            typeof p.title === "string" &&
+            Array.isArray(p.paragraphs) &&
+            Array.isArray(p.references)
+          ));
+        }
+      } catch (error) {
+        console.warn("Não foi possível recuperar as postagens salvas.", error);
+      }
+    }
+
+    function appendFormattedText(parent, text) {
+      const pieces = String(text).split(/(\*\*.*?\*\*)/g);
+      pieces.forEach(piece => {
+        if (piece.startsWith("**") && piece.endsWith("**") && piece.length > 4) {
+          const strong = document.createElement("strong");
+          strong.textContent = piece.slice(2, -2);
+          parent.appendChild(strong);
+        } else {
+          parent.appendChild(document.createTextNode(piece));
+        }
+      });
+    }
+
+    function renderPostList() {
+      const list = document.getElementById("post-list");
+      list.replaceChildren();
+
+      if (!posts.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "Ainda não há postagens disponíveis.";
+        list.appendChild(empty);
+        return;
+      }
+
+      posts.forEach(post => {
+        const card = document.createElement("article");
+        card.className = "post-card";
+
+        const icon = document.createElement("div");
+        icon.className = "post-icon";
+        icon.setAttribute("role", "img");
+        icon.setAttribute("aria-label", "Ícone da postagem");
+        icon.textContent = post.icon || "📝";
+
+        const link = document.createElement("a");
+        link.href = `#${encodeURIComponent(post.id)}`;
+        link.textContent = post.title;
+
+        card.append(icon, link);
+        list.appendChild(card);
+      });
+    }
+
+    function renderPost(id) {
+      const post = posts.find(item => item.id === id);
+      const article = document.getElementById("post-content");
+      article.replaceChildren();
+
+      if (!post) {
+        const heading = document.createElement("h1");
+        heading.id = "article-title";
+        heading.textContent = "Postagem não encontrada";
+        const message = document.createElement("p");
+        message.textContent = "Essa postagem não existe ou não está disponível neste navegador.";
+        article.append(heading, message);
+        return;
+      }
+
+      const heading = document.createElement("h1");
+      heading.id = "article-title";
+      heading.textContent = post.title;
+      article.appendChild(heading);
+
+      (post.paragraphs || []).forEach(paragraph => {
+        const p = document.createElement("p");
+        appendFormattedText(p, paragraph);
+        article.appendChild(p);
+      });
+
+      if (Array.isArray(post.steps) && post.steps.length) {
+        const steps = document.createElement("ol");
+        post.steps.forEach(step => {
+          const li = document.createElement("li");
+          li.textContent = step;
+          steps.appendChild(li);
+        });
+        article.appendChild(steps);
+      }
+
+      const references = document.createElement("div");
+      references.className = "references";
+      const label = document.createElement("strong");
+      label.textContent = "Referências";
+      references.appendChild(label);
+
+      const ul = document.createElement("ul");
+      (post.references || []).forEach(referenceKey => {
+        const li = document.createElement("li");
+        const reference = REFERENCES[referenceKey];
+
+        if (reference) {
+          const link = document.createElement("a");
+          link.href = reference.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = reference.label;
+          li.appendChild(link);
+        } else {
+          li.textContent = referenceKey;
+        }
+        ul.appendChild(li);
+      });
+      references.appendChild(ul);
+      article.appendChild(references);
+    }
+
+    function navigate() {
+      const hash = decodeURIComponent((location.hash || "#inicio").slice(1));
+      let view = "inicio";
+
+      if (hash.startsWith("post-")) {
+        view = "post";
+        renderPost(hash);
+      } else if (["nova", "sobre", "ia", "contato"].includes(hash)) {
+        view = hash;
+      }
+
+      document.querySelectorAll(".view").forEach(section => {
+        section.classList.toggle("is-active", section.id === `v-${view}`);
+      });
+
+      document.querySelectorAll(".main-nav a").forEach(link => {
+        const active = link.getAttribute("href") === `#${view}`;
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    document.getElementById("post-form").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const title = document.getElementById("post-title").value.trim();
+      const body = document.getElementById("post-body").value.trim();
+      const references = document.getElementById("post-references").value
+        .split("\n").map(item => item.trim()).filter(Boolean);
+      const status = document.getElementById("form-status");
+
+      status.className = "status";
+      if (!title || !body || references.length === 0) {
+        status.textContent = "Preencha título, texto e ao menos uma referência.";
+        status.classList.add("error");
+        return;
+      }
+
+      const newPost = {
+        id: `post-${Date.now()}`,
+        icon: "📝",
+        title,
+        paragraphs: body.split(/\n\s*\n/).map(item => item.trim()).filter(Boolean),
+        references
+      };
+
+      let savedPosts = [];
+      try {
+        savedPosts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(savedPosts)) savedPosts = [];
+        savedPosts.push(newPost);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPosts));
+      } catch (error) {
+        status.textContent = "Não foi possível salvar a postagem neste navegador. Verifique o espaço disponível e tente novamente.";
+        status.classList.add("error");
+        return;
+      }
+
+      posts.push(newPost);
+      renderPostList();
+      event.target.reset();
+      status.textContent = "Postagem publicada! Veja na página inicial.";
+      status.classList.add("success");
+    });
+
+    const themeToggle = document.getElementById("theme-toggle");
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeToggle.textContent = dark ? "☀" : "☾";
+      themeToggle.setAttribute("aria-label", dark ? "Ativar tema claro" : "Ativar tema escuro");
+      themeToggle.title = dark ? "Ativar tema claro" : "Ativar tema escuro";
+      try { localStorage.setItem("cs-theme", theme); } catch (_) {}
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme;
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    try {
+      const savedTheme = localStorage.getItem("cs-theme");
+      if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+    } catch (_) {}
+
+    loadSavedPosts();
+    renderPostList();
+    window.addEventListener("hashchange", navigate);
+    navigate();
+  </script>
+</body>
+</html>
